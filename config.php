@@ -57,7 +57,6 @@ $pentest_ips = [
     '3.21.217.89',
     '3.22.165.38',
     '3.106.155.115',
-    '203.132.68.110',
 ];
 
 // Adjust header selection to match your trusted reverse-proxy setup
