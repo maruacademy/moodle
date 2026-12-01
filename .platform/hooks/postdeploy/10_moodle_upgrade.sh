@@ -61,11 +61,11 @@ warm_caches() {
   LOGIN_HTML=$(curl -k -s -L --max-time 60 "${CURL_HOST_ARGS[@]}" "https://127.0.0.1/login/index.php" || true)
 
   if [ -n "$LOGIN_HTML" ] && [ -n "$WWW_BASE" ]; then
-    ESCAPED_WWW_BASE=$(printf '%s' "$WWW_BASE" | sed 's/[.[\*^$()+?{|]/\\&/g')
+    ESCAPED_WWW_BASE=$(printf '%s' "$WWW_BASE" | sed -e 's/[.[\*^()+?{|]/\\&/g' -e 's/\$/\\$/g')
     ASSET_PATHS=$(
       printf '%s' "$LOGIN_HTML" \
         | grep -oE "${ESCAPED_WWW_BASE}/(theme/styles\.php|lib/requirejs\.php|lib/javascript\.php)[^\"'<> ]+" \
-        | sed -e 's/&amp;/\&/g' -e "s|^${WWW_BASE}||" \
+        | sed -e 's/&amp;/\&/g' -e "s|^${ESCAPED_WWW_BASE}||" \
         | sort -u || true
     )
     for ASSET_PATH in $ASSET_PATHS; do

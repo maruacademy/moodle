@@ -46,4 +46,31 @@ $CFG->session_redis_prefix = 'mdl_sess_';
 $CFG->session_redis_acquire_lock_timeout = 120;
 $CFG->session_redis_lock_expire = 7200;
 
+$pentest_ips = [
+    '159.196.89.190',
+    '13.59.171.92',
+    '18.220.171.27',
+    '3.131.87.64',
+    '3.137.71.91',
+    '3.18.165.130',
+    '3.21.131.137',
+    '3.21.217.89',
+    '3.22.165.38',
+    '3.106.155.115',
+    '203.132.68.110',
+];
+
+// Adjust header selection to match your trusted reverse-proxy setup
+$client_ip = $_SERVER['HTTP_CF_CONNECTING_IP']
+    ?? trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')[0])
+    ?: ($_SERVER['REMOTE_ADDR'] ?? '');
+
+if (in_array($client_ip, $pentest_ips, true)) {
+    $CFG->recaptchapublickey = '';
+    $CFG->recaptchaprivatekey = '';
+} else {
+    $CFG->recaptchapublickey = getenv('CAPTCHA_SITE_KEY') ?: '';
+    $CFG->recaptchaprivatekey = getenv('CAPTCHA_SECRET_KEY') ?: '';
+}
+
 require_once(__DIR__ . '/lib/setup.php');
