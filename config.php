@@ -69,8 +69,8 @@ if (in_array($client_ip, $pentest_ips, true)) {
     $CFG->recaptchapublickey = '';
     $CFG->recaptchaprivatekey = '';
 } else {
-    $CFG->recaptchapublickey = '6Lefmi0uAAAAAKHLZ2AnbAR6kXIguMK_4H3_Vbku';
-    $CFG->recaptchaprivatekey = '6Lefmi0uAAAAAGUweSQNYCuL8naJBkOn_a7NZgZ0';
+    $CFG->recaptchapublickey = getenv('CAPTCHA_SITE_KEY') ?: '';
+    $CFG->recaptchaprivatekey = getenv('CAPTCHA_SECRET_KEY') ?: '';
 }
 
 require_once(__DIR__ . '/lib/setup.php');
