@@ -3,9 +3,6 @@ name: Deploy Moodle to AWS
 on:
   workflow_dispatch:
 
-env:
-  TARGET_BRANCH: ${{ secrets.TARGET_BRANCH }}
-
 jobs:
   validate:
     name: Validate Scripts & config.php
@@ -21,7 +18,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v5
         with:
-          ref: ${{ secrets.TARGET_BRANCH }}
+          ref: ${{ env.TARGET_BRANCH }}
 
       # 1. Setup PHP 8.3
       - name: Setup PHP Environment
