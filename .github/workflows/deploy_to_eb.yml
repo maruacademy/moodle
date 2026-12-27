@@ -18,7 +18,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v5
         with:
-          ref: ${{ env.TARGET_BRANCH }}
+          ref: ${{ secrets.TARGET_BRANCH }}
 
       # 1. Setup PHP 8.3
       - name: Setup PHP Environment
@@ -56,7 +56,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v5
         with:
-          ref: MOODLE_502_STABLE
+          ref: ${{ secrets.TARGET_BRANCH }}
 
       - name: Zip Moodle Code
         run: zip -r -qdgds 10m moodle-deployment.zip . -x "*.git*" ".github/*"
